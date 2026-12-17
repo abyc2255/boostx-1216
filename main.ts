@@ -16,3 +16,13 @@ for (const p of posts) {
 }
 console.log(`ok: ${posts.length} post(s)`);
 for (const p of posts) console.log(p);
+
+// Revision 2: reject duplicate post URLs (one post per pool post).
+const seen = new Set<string>();
+for (const p of posts as string[]) {
+  if (seen.has(p)) {
+    console.error(`duplicate post URL: ${p}`);
+    process.exit(1);
+  }
+  seen.add(p);
+}
